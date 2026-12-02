@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Predicting failed inspections from inspection type, location, and prior inspection history."><title>Chicago Food Inspections | Ansar Zhami</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="index.html">Ansar Zhami</a><ul><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#credentials">DataCamp</a></li></ul></nav></header>
+<main class="wrap">
+  <div class="project-header">
+    <a class="breadcrumb" href="index.html#projects">All projects</a>
+    <p class="kicker">Regression · Homework 2</p>
+    <h1>Chicago Food Inspections</h1>
+    <p class="lede">Predicting failed inspections from inspection type, location, and prior inspection history.</p>
+  </div>
+  <div class="project-grid"><div><section><h2>Question</h2><p>Which information available before an inspection helps identify inspections that may end in failure?</p></section>
+<section><h2>Data</h2><p>The City of Chicago snapshot contains 14,596 rows. Each row is one inspection of a food establishment. The analysis reads nine source fields, retains 12,329 records after filtering and cleaning, and uses 14 model inputs after encoding categories.</p></section>
+<section><h2>Method</h2><p>I compared two logistic regression models with a baseline that always predicted a pass. The simpler model includes the two predictors most strongly associated with failure in the training set. The full model adds location, risk category, facility type, and prior inspection counts.</p></section>
+<section><h2>Main result</h2><p>The full model was 78.51% accurate, while the always-pass baseline was 78.70% accurate. At a threshold of 0.50 it identified just 3 of 788 failed inspections, so the similar accuracy hid a major difference in which cases the model could catch.</p></section>
+<section><h2>What I learned</h2><p>I learned to compare a classifier against a simple baseline and check how many cases of interest it actually catches. A future evaluation should also split the data by time to test performance on later inspections.</p></section></div><div>
+    <figure class="figure"><img src="fail-rate.png" alt="Horizontal bar chart comparing the percentage of inspections that failed across inspection types."><figcaption>The chart shows observed failure rates by inspection type across the cleaned snapshot.</figcaption></figure>
+    <section><h2>Code and data</h2><p>Keep the CSV next to the script and run <code>python HW2_Zhami_Ansar.py</code>. Install the packages listed in <a href="requirements.txt">requirements.txt</a>.</p><div class="links"><a href="HW2_Zhami_Ansar.py" download>Download code</a><a href="https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5">Data source</a><a href="Food_Inspections_20261124.csv" download>Download analysis CSV</a></div></section>
+  </div></div>
+</main>
+<footer><div class="wrap"><span>Ansar Zhami</span><a href="index.html#projects">All projects</a></div></footer>
+</body></html>

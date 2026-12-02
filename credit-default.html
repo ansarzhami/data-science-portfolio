@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Comparing probability thresholds on a historical dataset of credit card clients."><title>Credit Card Default | Ansar Zhami</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="index.html">Ansar Zhami</a><ul><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#credentials">DataCamp</a></li></ul></nav></header>
+<main class="wrap">
+  <div class="project-header">
+    <a class="breadcrumb" href="index.html#projects">All projects</a>
+    <p class="kicker">Logistic regression</p>
+    <h1>Credit Card Default</h1>
+    <p class="lede">Comparing probability thresholds on a historical dataset of credit card clients.</p>
+  </div>
+  <div class="project-grid"><div><section><h2>Question</h2><p>Can logistic regression identify clients who default the following month more effectively than an always-no-default baseline?</p></section>
+<section><h2>Data</h2><p>The UCI Default of Credit Card Clients dataset (I-Cheng Yeh, 2009, CC BY 4.0) contains 30,000 clients in Taiwan. Each row is one client. The model uses 23 predictors, including credit limit, prior repayment status, and bill and payment amounts. The outcome is next-month default.</p></section>
+<section><h2>Method</h2><p>I used an 80/20 stratified split and trained a logistic regression pipeline. I compared two probability thresholds with a baseline that always predicted no default. Preprocessing was fitted on the training data.</p></section>
+<section><h2>Main result</h2><p>The model achieved 80.87% test accuracy at a threshold of 0.50, compared with 77.88% for the majority-class baseline. Reducing the threshold to 0.30 increased the share of defaults identified from 24.42% to 45.74%, while lowering precision from 69.08% to 55.18%.</p></section>
+<section><h2>What I learned</h2><p>I learned that a threshold depends on how costly the two types of error are. If I had to choose a threshold for future use, I would select it on separate validation data before reporting test performance.</p></section></div><div>
+    <figure class="figure"><img src="roc.png" alt="Receiver operating characteristic curve with area 0.710, plotted against the random-classifier diagonal."><figcaption>The curve compares the share of defaults caught with the share of non-defaults mistakenly flagged as the threshold changes.</figcaption></figure>
+    <section><h2>Code and data</h2><p>Keep the CSV next to the script and run <code>python analysis.py</code>. Install the packages listed in <a href="requirements.txt">requirements.txt</a>.</p><div class="links"><a href="analysis.py" download>Download code</a><a href="https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients">Data source</a><a href="default of credit card clients.csv" download>Download analysis CSV</a></div></section>
+  </div></div>
+</main>
+<footer><div class="wrap"><span>Ansar Zhami</span><a href="index.html#projects">All projects</a></div></footer>
+</body></html>

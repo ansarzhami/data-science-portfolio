@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Evaluating how a decision threshold changes the balance between missed cases and false positives."><title>Wisconsin Breast Cancer | Ansar Zhami</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="index.html">Ansar Zhami</a><ul><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#credentials">DataCamp</a></li></ul></nav></header>
+<main class="wrap">
+  <div class="project-header">
+    <a class="breadcrumb" href="index.html#projects">All projects</a>
+    <p class="kicker">Classification and evaluation</p>
+    <h1>Wisconsin Breast Cancer</h1>
+    <p class="lede">Evaluating how a decision threshold changes the balance between missed cases and false positives.</p>
+  </div>
+  <div class="project-grid"><div><section><h2>Question</h2><p>How does changing the probability threshold affect which samples a classifier flags as malignant?</p></section>
+<section><h2>Data</h2><p>The Wisconsin Diagnostic Breast Cancer dataset contains 569 samples. Each row represents one tumor sample and has 30 numeric features computed from images of a fine-needle aspirate, plus a benign or malignant label.</p></section>
+<section><h2>Method</h2><p>I compared a majority-class baseline, decision trees, and logistic regression with different levels of regularization. I selected the model and its threshold on the validation data. I then evaluated the chosen model on a separate test set.</p></section>
+<section><h2>Main result</h2><p>On validation data, lowering the threshold from 0.50 to 0.20 increased malignant-case recall from 90.6% to 96.9%. On the separate test set, the selected model flagged all 32 malignant samples and incorrectly flagged two benign samples.</p></section>
+<section><h2>What I learned</h2><p>I learned to use a validation set to choose the threshold before evaluating a model on the test set. A threshold change can improve detection while increasing false alarms.</p></section></div><div>
+    <figure class="figure"><img src="thresholds.png" alt="Line chart of validation precision and recall across probability thresholds from 0.2 to 0.8."><figcaption>Recall is the share of malignant samples flagged. Precision is the share of flagged samples that were malignant.</figcaption></figure>
+    <section><h2>Code and data</h2><p>Open the notebook and run all cells in order. The data loads directly from scikit-learn. The packages are listed in <a href="requirements.txt">requirements.txt</a>.</p><div class="links"><a href="analysis.ipynb" download>Download code</a><a href="https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic">Data source</a></div></section>
+  </div></div>
+</main>
+<footer><div class="wrap"><span>Ansar Zhami</span><a href="index.html#projects">All projects</a></div></footer>
+</body></html>
